@@ -23,3 +23,4 @@ pnpm-debug.log*
 
 # Specific generated test binaries
 /services/DocumentTracking.Api/artifacts/test-bin/
+/tests/Platform.Api.Tests/artifacts/
