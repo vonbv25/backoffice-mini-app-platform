@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module type="WEB_MODULE" version="4">
+  <component name="NewModuleRootManager">
+    <content url="file://$MODULE_DIR$">
+      <excludeFolder url="file://$MODULE_DIR$/.tmp" />
+      <excludeFolder url="file://$MODULE_DIR$/temp" />
+      <excludeFolder url="file://$MODULE_DIR$/tmp" />
+      <excludeFolder url="file://$MODULE_DIR$/.local" />
+      <excludeFolder url="file://$MODULE_DIR$/.local/test-artifacts/document-tracking/bin" />
+      <excludeFolder url="file://$MODULE_DIR$/.local/test-artifacts/document-tracking/obj" />
+      <excludeFolder url="file://$MODULE_DIR$/.local/test-artifacts/platform/bin" />
+      <excludeFolder url="file://$MODULE_DIR$/.local/test-artifacts/platform/obj" />
+      <excludeFolder url="file://$MODULE_DIR$/.local/test-artifacts/procurement/bin" />
+      <excludeFolder url="file://$MODULE_DIR$/.local/test-artifacts/procurement/obj" />
+      <excludeFolder url="file://$MODULE_DIR$/.vs" />
+      <excludeFolder url="file://$MODULE_DIR$/building-blocks/Platform.Auth/bin" />
+      <excludeFolder url="file://$MODULE_DIR$/building-blocks/Platform.Auth/obj" />
+      <excludeFolder url="file://$MODULE_DIR$/building-blocks/Platform.Contracts/bin" />
+      <excludeFolder url="file://$MODULE_DIR$/building-blocks/Platform.Contracts/obj" />
+      <excludeFolder url="file://$MODULE_DIR$/building-blocks/Platform.Kafka/bin" />
+      <excludeFolder url="file://$MODULE_DIR$/building-blocks/Platform.Kafka/obj" />
+      <excludeFolder url="file://$MODULE_DIR$/services/DocumentTracking.Api/artifacts/test-bin/platform-api/Debug/net10.0/bin" />
+      <excludeFolder url="file://$MODULE_DIR$/services/DocumentTracking.Api/bin" />
+      <excludeFolder url="file://$MODULE_DIR$/services/DocumentTracking.Api/obj" />
+      <excludeFolder url="file://$MODULE_DIR$/services/Platform.Api/bin" />
+      <excludeFolder url="file://$MODULE_DIR$/services/Platform.Api/obj" />
+      <excludeFolder url="file://$MODULE_DIR$/services/Platform.Worker/bin" />
+      <excludeFolder url="file://$MODULE_DIR$/services/Platform.Worker/obj" />
+      <excludeFolder url="file://$MODULE_DIR$/services/Procurement.Api/artifacts/test-bin/platform-api/Debug/net10.0/bin" />
+      <excludeFolder url="file://$MODULE_DIR$/services/Procurement.Api/bin" />
+      <excludeFolder url="file://$MODULE_DIR$/services/Procurement.Api/obj" />
+      <excludeFolder url="file://$MODULE_DIR$/tests/DocumentTracking.Api.Tests/bin" />
+      <excludeFolder url="file://$MODULE_DIR$/tests/DocumentTracking.Api.Tests/obj" />
+      <excludeFolder url="file://$MODULE_DIR$/tests/Platform.Api.Tests/artifacts/test-bin/platform-api/Debug/net10.0/bin" />
+      <excludeFolder url="file://$MODULE_DIR$/tests/Platform.Api.Tests/bin" />
+      <excludeFolder url="file://$MODULE_DIR$/tests/Platform.Api.Tests/obj" />
+      <excludeFolder url="file://$MODULE_DIR$/tests/Platform.Auth.Tests/bin" />
+      <excludeFolder url="file://$MODULE_DIR$/tests/Platform.Auth.Tests/obj" />
+      <excludeFolder url="file://$MODULE_DIR$/tests/Procurement.Api.Tests/bin" />
+      <excludeFolder url="file://$MODULE_DIR$/tests/Procurement.Api.Tests/obj" />
+    </content>
+    <orderEntry type="inheritedJdk" />
+    <orderEntry type="sourceFolder" forTests="false" />
+  </component>
+</module>

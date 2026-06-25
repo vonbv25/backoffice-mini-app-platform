@@ -1,0 +1,98 @@
+services:
+  postgres-platform:
+    image: postgres:16.4-alpine
+    container_name: postgres-platform
+    environment:
+      POSTGRES_DB: ${PLATFORM_POSTGRES_DB}
+      POSTGRES_USER: ${PLATFORM_POSTGRES_USER}
+      POSTGRES_PASSWORD: ${PLATFORM_POSTGRES_PASSWORD}
+    ports:
+      - "${PLATFORM_POSTGRES_PORT}:5432"
+    volumes:
+      - postgres-platform-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  postgres-procurement:
+    image: postgres:16.4-alpine
+    container_name: postgres-procurement
+    environment:
+      POSTGRES_DB: ${PROCUREMENT_POSTGRES_DB}
+      POSTGRES_USER: ${PROCUREMENT_POSTGRES_USER}
+      POSTGRES_PASSWORD: ${PROCUREMENT_POSTGRES_PASSWORD}
+    ports:
+      - "${PROCUREMENT_POSTGRES_PORT}:5432"
+    volumes:
+      - postgres-procurement-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  postgres-document-tracking:
+    image: postgres:16.4-alpine
+    container_name: postgres-document-tracking
+    environment:
+      POSTGRES_DB: ${DOCUMENT_TRACKING_POSTGRES_DB}
+      POSTGRES_USER: ${DOCUMENT_TRACKING_POSTGRES_USER}
+      POSTGRES_PASSWORD: ${DOCUMENT_TRACKING_POSTGRES_PASSWORD}
+    ports:
+      - "${DOCUMENT_TRACKING_POSTGRES_PORT}:5432"
+    volumes:
+      - postgres-document-tracking-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  kafka:
+    image: confluentinc/cp-kafka:7.7.1
+    container_name: kafka
+    environment:
+      CLUSTER_ID: ${KAFKA_CLUSTER_ID}
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:29093
+      KAFKA_LISTENERS: PLAINTEXT://kafka:29092,CONTROLLER://kafka:29093,PLAINTEXT_HOST://0.0.0.0:9092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:${KAFKA_EXTERNAL_PORT}
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+    ports:
+      - "${KAFKA_EXTERNAL_PORT}:9092"
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "kafka-topics --bootstrap-server localhost:9092 --list >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+
+  kafka-ui:
+    image: provectuslabs/kafka-ui:v0.7.2
+    container_name: kafka-ui
+    depends_on:
+      kafka:
+        condition: service_healthy
+    environment:
+      KAFKA_CLUSTERS_0_NAME: local
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:29092
+    ports:
+      - "${KAFKA_UI_PORT}:8080"
+
+volumes:
+  postgres-platform-data:
+  postgres-procurement-data:
+  postgres-document-tracking-data:
+  kafka-data:

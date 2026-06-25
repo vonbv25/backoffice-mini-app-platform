@@ -1,0 +1,10 @@
+{
+  "latestErrorEvent": {
+    "code": "TYPE-001",
+    "message": "Failed to generate type declaration. Execute the below cmd to reproduce and fix the error. #TYPE-001\nargs: {\"cmd\":\"npx tsc --project C:\\\\Users\\\\vonbv\\\\source\\\\repos\\\\backoffice-mini-app-platform\\\\miniapps\\\\procurement-web\\\\node_modules\\\\.federation\\\\tsconfig.8b0f7ea4e5f9ef2d3f4c618ce983fda6.json\"}\nView the docs to see how to solve: https://module-federation.io/guide/troubleshooting/type#type-001",
+    "args": {
+      "cmd": "npx tsc --project C:\\Users\\vonbv\\source\\repos\\backoffice-mini-app-platform\\miniapps\\procurement-web\\node_modules\\.federation\\tsconfig.8b0f7ea4e5f9ef2d3f4c618ce983fda6.json"
+    },
+    "timestamp": 1778083316891
+  }
+}
