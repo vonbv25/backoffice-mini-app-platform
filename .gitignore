@@ -1,54 +1,25 @@
-# Node / React / Vite
+# Local environment
+.env
+
+# .NET
+bin/
+obj/
+.vs/
+
+# Node/Vite
 node_modules/
 dist/
-build/
-.vite/
-coverage/
+*.tsbuildinfo
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+**/artifacts/test-bin/
+# Generated artifacts / debug outputs
+**/artifacts/debug/
+**/artifacts/**/*.log
+**/artifacts/**/*.tmp
+**/artifacts/**/*.cache
 
-# .NET / C#
-bin/
-obj/
-TestResults/
-*.user
-*.suo
-*.rsuser
-*.userosscache
-*.sln.docstates
-
-# Rider / Visual Studio / VS Code
-.vs/
-.idea/
-.vscode/*
-!.vscode/extensions.json
-!.vscode/settings.json
-
-# Environment / secrets
-.env
-.env.*
-!.env.example
-appsettings.Local.json
-appsettings.Development.local.json
-secrets.json
-
-# Docker / local data
-docker-compose.override.yml
-*.pid
-*.log
-
-# Azure / deployment outputs
-.azure/
-.deploy/
-*.publishsettings
-
-# OS files
-.DS_Store
-Thumbs.db
-
-# Temporary files
-tmp/
-temp/
-.cache/
+# Specific generated test binaries
+/services/DocumentTracking.Api/artifacts/test-bin/
